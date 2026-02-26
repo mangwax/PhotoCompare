@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoCompare</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>PhotoCompare</h1>
+    <p>Upload two photos to highlight their differences</p>
+  </header>
+
+  <main>
+    <section class="upload-section">
+      <div class="upload-card" id="upload-card-1">
+        <label for="image1">Photo 1</label>
+        <div class="drop-zone" id="drop-zone-1">
+          <input type="file" id="image1" accept="image/*" aria-label="Upload photo 1" />
+          <span class="drop-label">Click or drag &amp; drop photo 1</span>
+          <img id="preview1" class="preview" alt="Preview of photo 1" />
+        </div>
+      </div>
+
+      <div class="upload-card" id="upload-card-2">
+        <label for="image2">Photo 2</label>
+        <div class="drop-zone" id="drop-zone-2">
+          <input type="file" id="image2" accept="image/*" aria-label="Upload photo 2" />
+          <span class="drop-label">Click or drag &amp; drop photo 2</span>
+          <img id="preview2" class="preview" alt="Preview of photo 2" />
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <label for="threshold" title="How sensitive the comparison is (0 = exact match only, 100 = very tolerant)">
+        Sensitivity: <span id="threshold-value">10</span>
+      </label>
+      <input type="range" id="threshold" min="0" max="100" value="10" aria-label="Comparison sensitivity threshold" />
+      <button id="compare-btn" disabled>Compare</button>
+    </div>
+
+    <section class="result-section" id="result-section" hidden>
+      <h2>Difference Highlight</h2>
+      <div class="result-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-target="diff-view" class="tab active">Diff</button>
+        <button role="tab" aria-selected="false" data-target="overlay-view" class="tab">Overlay</button>
+      </div>
+      <div class="result-canvas-wrapper">
+        <canvas id="diff-canvas" class="result-canvas" aria-label="Difference between the two photos"></canvas>
+        <canvas id="overlay-canvas" class="result-canvas hidden" aria-label="Overlay of the two photos"></canvas>
+      </div>
+      <p id="diff-stats" class="diff-stats"></p>
+      <button id="download-btn">Download Diff Image</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
